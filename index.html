@@ -7,7 +7,7 @@
     <meta name="description" content="En 12 semanas instalamos un sistema de gestión simple, con procesos claros, números confiables y rutinas que sostienen el crecimiento.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -79,6 +79,11 @@
             padding: 0 20px;
         }
 
+        /* Tipografía para títulos */
+        h1, h2, .hero-text h1, .form-title {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
         /* Header */
         .header {
             position: fixed;
@@ -116,6 +121,7 @@
             font-size: 24px;
             color: #444040;
             letter-spacing: -0.5px;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         .header-cta {
@@ -148,12 +154,12 @@
         }
 
         .hero-text h1 {
-            font-size: 48px;
+            font-size: 64px;
             font-weight: 700;
             line-height: 1.1;
             color: #444040;
             margin-bottom: 24px;
-            letter-spacing: -1px;
+            letter-spacing: -2px;
         }
 
         .hero-highlight {
@@ -161,10 +167,11 @@
         }
 
         .hero-subtitle {
-            font-size: 20px;
+            font-size: 22px;
             color: #666;
             margin-bottom: 32px;
             font-weight: 300;
+            line-height: 1.5;
         }
 
         .hero-cta {
@@ -229,11 +236,12 @@
         }
 
         .problem h2 {
-            font-size: 36px;
-            font-weight: 600;
+            font-size: 56px;
+            font-weight: 700;
             text-align: center;
             margin-bottom: 48px;
             color: #444040;
+            letter-spacing: -1px;
         }
 
         .problem-grid {
@@ -252,20 +260,22 @@
         }
 
         .problem-card h3 {
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 600;
             margin-bottom: 16px;
             color: #444040;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         .problem-card p {
             color: #666;
             line-height: 1.6;
+            font-size: 16px;
         }
 
         .problem-conclusion {
             text-align: center;
-            font-size: 18px;
+            font-size: 20px;
             color: #ff0000;
             font-weight: 500;
             margin-top: 32px;
@@ -277,16 +287,17 @@
         }
 
         .solution h2 {
-            font-size: 36px;
-            font-weight: 600;
+            font-size: 56px;
+            font-weight: 700;
             text-align: center;
             margin-bottom: 24px;
             color: #444040;
+            letter-spacing: -1px;
         }
 
         .solution-subtitle {
             text-align: center;
-            font-size: 18px;
+            font-size: 20px;
             color: #666;
             margin-bottom: 64px;
             max-width: 600px;
@@ -294,52 +305,26 @@
             margin-right: auto;
         }
 
-        .method-timeline {
-            position: relative;
+        .method-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
             margin: 64px 0;
         }
 
-        .timeline-line {
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: #ff0000;
-            transform: translateX(-50%);
-        }
-
-        .timeline-item {
-            display: flex;
-            margin-bottom: 48px;
-            align-items: center;
-        }
-
-        .timeline-item:nth-child(even) {
-            flex-direction: row-reverse;
-        }
-
-        .timeline-content {
-            width: 45%;
-            padding: 24px;
+        .step-card {
             background: white;
+            padding: 40px;
             border-radius: 8px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #ff0000;
             position: relative;
         }
 
-        .timeline-item:nth-child(even) .timeline-content {
-            margin-right: 10%;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-            margin-left: 10%;
-        }
-
-        .timeline-number {
+        .step-number {
             position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
+            top: -20px;
+            left: 40px;
             width: 40px;
             height: 40px;
             background: #ff0000;
@@ -349,32 +334,36 @@
             align-items: center;
             justify-content: center;
             font-weight: 600;
-            z-index: 2;
+            font-size: 18px;
         }
 
-        .timeline-content h3 {
-            font-size: 20px;
+        .step-card h3 {
+            font-size: 28px;
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             color: #444040;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-top: 8px;
         }
 
-        .timeline-weeks {
+        .step-weeks {
             font-size: 14px;
             color: #ff0000;
             font-weight: 500;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
 
-        .timeline-content p {
+        .step-card p {
             color: #666;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+            line-height: 1.6;
         }
 
-        .timeline-benefit {
+        .step-benefit {
             font-style: italic;
             color: #444040;
             font-weight: 500;
+            font-size: 15px;
         }
 
         /* Results Section */
@@ -385,10 +374,11 @@
         }
 
         .results h2 {
-            font-size: 36px;
-            font-weight: 600;
+            font-size: 56px;
+            font-weight: 700;
             text-align: center;
             margin-bottom: 48px;
+            letter-spacing: -1px;
         }
 
         .results-grid {
@@ -410,6 +400,7 @@
             font-weight: 700;
             color: #ff0000;
             margin-bottom: 12px;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         .result-text {
@@ -430,14 +421,15 @@
         }
 
         .cta-section h2 {
-            font-size: 36px;
-            font-weight: 600;
+            font-size: 56px;
+            font-weight: 700;
             margin-bottom: 24px;
             color: #444040;
+            letter-spacing: -1px;
         }
 
         .cta-section p {
-            font-size: 18px;
+            font-size: 20px;
             color: #666;
             margin-bottom: 48px;
         }
@@ -453,11 +445,12 @@
         }
 
         .form-title {
-            font-size: 24px;
+            font-size: 32px;
             font-weight: 600;
             text-align: center;
             margin-bottom: 32px;
             color: #444040;
+            letter-spacing: -0.5px;
         }
 
         .form-group {
@@ -533,53 +526,6 @@
             color: rgba(255, 255, 255, 0.7);
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-                text-align: center;
-            }
-
-            .hero-text h1 {
-                font-size: 36px;
-            }
-
-            .hero-visual {
-                height: 300px;
-            }
-
-            .timeline-line {
-                left: 20px;
-            }
-
-            .timeline-item {
-                flex-direction: row !important;
-                margin-left: 40px;
-            }
-
-            .timeline-content {
-                width: auto;
-                margin: 0 !important;
-            }
-
-            .timeline-number {
-                left: 20px;
-            }
-
-            .form-container {
-                padding: 32px 20px;
-            }
-
-            .container {
-                padding: 0 16px;
-            }
-
-            .header-cta {
-                display: none;
-            }
-        }
-
         /* Success message */
         .success-message {
             display: none;
@@ -596,43 +542,78 @@
             display: block;
         }
 
-        /* Titulos */
-        h1, h2, h3 {
-        font-family: 'Poppins', 'Helvetica Neue', sans-serif;
-        font-weight: 800;
-        letter-spacing: -0.5px;
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .problem h2, .solution h2, .results h2, .cta-section h2 {
+                font-size: 36px;
+            }
+
+            .hero-visual {
+                height: 300px;
+            }
+
+            .method-steps {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .problem-card, .step-card {
+                padding: 24px;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .result-number {
+                font-size: 36px;
+            }
+
+            .form-container {
+                padding: 32px 20px;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .header-cta {
+                display: none;
+            }
         }
 
-        body, p, input, textarea {
-        font-family: 'Inter', sans-serif;
-        }
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 32px;
+            }
 
+            .problem h2, .solution h2, .results h2, .cta-section h2 {
+                font-size: 28px;
+            }
 
-        /* Ajustes de estilo para alinear con la web oficial */
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
 
-        /* Subtitulos / texto */
-        .hero-subtitle, p {
-        color: #555;
-        line-height: 1.8;
-        }
-
-        /* Botones */
-        .hero-cta, .header-cta, .submit-btn {
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(255,0,0,0.2);
-        }
-
-        /* Inputs */
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        }
-
-        /* Secciones alternadas */
-        .problem, .cta-section {
-        background: #f5f5f5;
+            .step-card h3 {
+                font-size: 22px;
+            }
         }
     </style>
 </head>
@@ -663,7 +644,7 @@
             <div class="hero-content">
                 <div class="hero-text">
                     <h1>¿Tu empresa <span class="hero-highlight">depende demasiado de vos?</span></h1>
-                    <p class="hero-subtitle">En 12 semanas instalamos un sistema de gestión simple, con procesos claros, números confiables y rutinas que sostienen el crecimiento.</p>
+                    <p class="hero-subtitle">En 12 semanas trabajamos con vos y tu equipo para ordenar procesos, números y rutinas. No te damos un informe: construimos juntos el cambio.</p>
                     <a href="#diagnostico" class="hero-cta">Diagnóstico gratuito de 30 minutos</a>
                 </div>
                 <div class="hero-visual">
@@ -678,19 +659,19 @@
     <!-- Problem Section -->
     <section class="problem">
         <div class="container">
-            <h2>Te suena esto...</h2>
+            <h2>Te suena esto</h2>
             <div class="problem-grid">
                 <div class="problem-card">
                     <h3>Todo pasa por vos</h3>
-                    <p>Nunca alcanza el tiempo. Estás en cada decisión, cada problema, cada urgencia. Tu equipo trabaja, pero sin vos nada avanza como debería.</p>
+                    <p>Tu equipo trabaja, pero sin vos nada avanza. Estás en cada decisión y cada urgencia.</p>
                 </div>
                 <div class="problem-card">
                     <h3>Corrés sin planificación</h3>
-                    <p>Tu día es una sucesión de urgencias. Apagás incendios, pero no tenés foco ni dirección. Todo es importante, pero nada es estratégico.</p>
+                    <p>Tu día son solo urgencias. Apagás incendios, pero no tenés foco ni dirección estratégica.</p>
                 </div>
                 <div class="problem-card">
                     <h3>No tenés números claros</h3>
-                    <p>No sabés con certeza si estás ganando o perdiendo dinero. Las decisiones las tomás por intuición porque los datos no son confiables.</p>
+                    <p>Las decisiones las tomás por intuición porque los datos no son confiables.</p>
                 </div>
             </div>
             <p class="problem-conclusion">Si algo de esto te pasa, ya sabés que necesitás orden para crecer.</p>
@@ -701,59 +682,31 @@
     <section class="solution">
         <div class="container">
             <h2>La Transformación</h2>
-            <p class="solution-subtitle">No es un curso ni un informe. Es el inicio de la transformación de tu empresa. Trabajamos con vos y tu equipo para instalar las claves que sostienen el crecimiento.</p>
+            <p class="solution-subtitle">No te damos un PowerPoint y nos vamos. Trabajamos codo a codo con vos y tu equipo hasta que el cambio funcione de verdad.</p>
             
-            <div class="method-timeline">
-                <div class="timeline-line"></div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-number">1</div>
-                    <div class="timeline-content">
-                        <h3>Procesos críticos</h3>
-                        <div class="timeline-weeks">Semanas 1-2</div>
-                        <p>Mapeamos y priorizamos tus procesos clave y definimos KPIs simples para medirlos.</p>
-                        <div class="timeline-benefit">Beneficio: sabés qué es lo importante y cómo medirlo.</div>
-                    </div>
+            <div class="method-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Orden y claridad</h3>
+                    <div class="step-weeks">Semanas 1-4</div>
+                    <p>Identificamos procesos críticos, ordenamos tus números y definimos qué medir. Trabajamos juntos para que sepas dónde estás parado.</p>
+                    <div class="step-benefit">Beneficio: tenés control real de tu negocio.</div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-number">2</div>
-                    <div class="timeline-content">
-                        <h3>Finanzas claras</h3>
-                        <div class="timeline-weeks">Semanas 3-4</div>
-                        <p>Instalamos caja diaria, conciliación y flujo de caja proyectado.</p>
-                        <div class="timeline-benefit">Beneficio: tenés control de tu dinero y previsión para decidir.</div>
-                    </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Estructura que funciona</h3>
+                    <div class="step-weeks">Semanas 5-8</div>
+                    <p>Armamos rutinas, definimos roles claros y creamos tableros para que puedas delegar. Te acompañamos hasta que tu equipo funcione solo.</p>
+                    <div class="step-benefit">Beneficio: dejás de estar en todo y tu equipo avanza.</div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-number">3</div>
-                    <div class="timeline-content">
-                        <h3>Resultados y rutinas</h3>
-                        <div class="timeline-weeks">Semanas 5-6</div>
-                        <p>Armamos un Estado de Resultados claro y ponemos en marcha reuniones diarias, semanales y mensuales.</p>
-                        <div class="timeline-benefit">Beneficio: números confiables y un equipo que planifica y cumple.</div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-number">4</div>
-                    <div class="timeline-content">
-                        <h3>Roles y delegación</h3>
-                        <div class="timeline-weeks">Semanas 5-8</div>
-                        <p>Definimos estructura, roles y tableros de capacidad para evitar cuellos de botella.</p>
-                        <div class="timeline-benefit">Beneficio: el dueño deja de estar en todo y recupera tiempo.</div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-number">5</div>
-                    <div class="timeline-content">
-                        <h3>Consolidación</h3>
-                        <div class="timeline-weeks">Semanas 9-12</div>
-                        <p>Validamos con auditoría financiera, stress test del rol del dueño y plan de continuidad.</p>
-                        <div class="timeline-benefit">Beneficio: la empresa avanza sola con un sistema ya instalado.</div>
-                    </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Autonomía sostenible</h3>
+                    <div class="step-weeks">Semanas 9-12</div>
+                    <p>Validamos el sistema con stress test, auditoría y plan de continuidad para que funcione solo.</p>
+                    <div class="step-benefit">Beneficio: la empresa avanza sin depender de vos.</div>
                 </div>
             </div>
         </div>
@@ -844,7 +797,7 @@
 
                     <div class="form-group">
                         <label for="principal_desafio">¿Cuál es tu principal desafío ahora?</label>
-                        <textarea id="principal_desafio" name="principal_desafio" placeholder="Ej: Todo pasa por mí y no puedo delegar, no tengo números claros del negocio, mi equipo no cumple con los plazos..."></textarea>
+                        <textarea id="principal_desafio" name="principal_desafio" placeholder="Ej: Todo pasa por mí y no puedo delegar, no tengo números claros del negocio..."></textarea>
                     </div>
 
                     <button type="submit" class="submit-btn">Solicitar diagnóstico gratuito</button>
@@ -880,9 +833,6 @@
         document.getElementById('diagnosticForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Aquí normalmente enviarías los datos a tu servidor
-            // Por ahora mostramos mensaje de éxito
-            
             const formData = new FormData(this);
             const data = Object.fromEntries(formData);
             
@@ -899,7 +849,7 @@
                 block: 'center'
             });
 
-            // Opcional: Envío real a un servicio como Formspree, Netlify Forms, etc.
+            // Para conectar con un servicio real como Formspree:
             // fetch('https://formspree.io/f/TU_ID', {
             //     method: 'POST',
             //     body: formData,
