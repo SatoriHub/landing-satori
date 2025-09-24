@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Tu empresa depende demasiado de vos? | Satori Hub</title>
+    <meta name="description" content="En 12 semanas instalamos un sistema de gestión simple, con procesos claros, números confiables y rutinas que sostienen el crecimiento.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #444040;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Elementos geométricos de fondo */
+        .geometric-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .circle-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.03;
+            background: #ff0000;
+        }
+
+        .circle-1 {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            right: -200px;
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            bottom: 10%;
+            left: -100px;
+        }
+
+        .circle-3 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .container-narrow {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(68, 64, 64, 0.1);
+            z-index: 100;
+            padding: 20px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            width: 32px;
+            height: 32px;
+            background: #ff0000;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 24px;
+            color: #444040;
+            letter-spacing: -0.5px;
+        }
+
+        .header-cta {
+            background: #ff0000;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .header-cta:hover {
+            background: #cc0000;
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #444040;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-highlight {
+            color: #ff0000;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            background: #ff0000;
+            color: white;
+            padding: 18px 36px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-cta:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+        }
+
+        .hero-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: #ff0000;
+        }
+
+        .hero-circle-1 {
+            width: 200px;
+            height: 200px;
+            top: 50px;
+            right: 80px;
+            opacity: 0.8;
+        }
+
+        .hero-circle-2 {
+            width: 100px;
+            height: 100px;
+            top: 20px;
+            right: 20px;
+            opacity: 0.4;
+        }
+
+        .hero-circle-3 {
+            width: 60px;
+            height: 60px;
+            bottom: 80px;
+            left: 60px;
+            opacity: 0.6;
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 80px 0;
+            background: #fafafa;
+        }
+
+        .problem h2 {
+            font-size: 36px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #444040;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            border-left: 4px solid #ff0000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .problem-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #444040;
+        }
+
+        .problem-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .problem-conclusion {
+            text-align: center;
+            font-size: 18px;
+            color: #ff0000;
+            font-weight: 500;
+            margin-top: 32px;
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 80px 0;
+        }
+
+        .solution h2 {
+            font-size: 36px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #444040;
+        }
+
+        .solution-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 64px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .method-timeline {
+            position: relative;
+            margin: 64px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ff0000;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 48px;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 24px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: 10%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 10%;
+        }
+
+        .timeline-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #ff0000;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .timeline-content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444040;
+        }
+
+        .timeline-weeks {
+            font-size: 14px;
+            color: #ff0000;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .timeline-benefit {
+            font-style: italic;
+            color: #444040;
+            font-weight: 500;
+        }
+
+        /* Results Section */
+        .results {
+            padding: 80px 0;
+            background: #444040;
+            color: white;
+        }
+
+        .results h2 {
+            font-size: 36px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 32px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .result-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ff0000;
+            margin-bottom: 12px;
+        }
+
+        .result-text {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: #fafafa;
+        }
+
+        .cta-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #444040;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 48px;
+        }
+
+        /* Form */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 48px;
+            border-radius: 12px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 32px;
+            color: #444040;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444040;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #eee;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff0000;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #ff0000;
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .privacy-note {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-top: 16px;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        .footer {
+            background: #444040;
+            color: white;
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .hero-visual {
+                height: 300px;
+            }
+
+            .timeline-line {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+                margin-left: 40px;
+            }
+
+            .timeline-content {
+                width: auto;
+                margin: 0 !important;
+            }
+
+            .timeline-number {
+                left: 20px;
+            }
+
+            .form-container {
+                padding: 32px 20px;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .header-cta {
+                display: none;
+            }
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #c3e6cb;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos geométricos de fondo -->
+    <div class="geometric-bg">
+        <div class="circle-element circle-1"></div>
+        <div class="circle-element circle-2"></div>
+        <div class="circle-element circle-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-circle"></div>
+                    <div class="logo-text">SATORI HUB</div>
+                </div>
+                <a href="#diagnostico" class="header-cta">Diagnóstico Gratuito</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>¿Tu empresa <span class="hero-highlight">depende demasiado de vos?</span></h1>
+                    <p class="hero-subtitle">En 12 semanas instalamos un sistema de gestión simple, con procesos claros, números confiables y rutinas que sostienen el crecimiento.</p>
+                    <a href="#diagnostico" class="hero-cta">Diagnóstico gratuito de 30 minutos</a>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-circle hero-circle-1"></div>
+                    <div class="hero-circle hero-circle-2"></div>
+                    <div class="hero-circle hero-circle-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <h2>Te suena esto...</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Todo pasa por vos</h3>
+                    <p>Nunca alcanza el tiempo. Estás en cada decisión, cada problema, cada urgencia. Tu equipo trabaja, pero sin vos nada avanza como debería.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Corrés sin planificación</h3>
+                    <p>Tu día es una sucesión de urgencias. Apagás incendios, pero no tenés foco ni dirección. Todo es importante, pero nada es estratégico.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>No tenés números claros</h3>
+                    <p>No sabés con certeza si estás ganando o perdiendo dinero. Las decisiones las tomás por intuición porque los datos no son confiables.</p>
+                </div>
+            </div>
+            <p class="problem-conclusion">Si algo de esto te pasa, ya sabés que necesitás orden para crecer.</p>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution">
+        <div class="container">
+            <h2>La Transformación</h2>
+            <p class="solution-subtitle">No es un curso ni un informe. Es el inicio de la transformación de tu empresa. Trabajamos con vos y tu equipo para instalar las claves que sostienen el crecimiento.</p>
+            
+            <div class="method-timeline">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Procesos críticos</h3>
+                        <div class="timeline-weeks">Semanas 1-2</div>
+                        <p>Mapeamos y priorizamos tus procesos clave y definimos KPIs simples para medirlos.</p>
+                        <div class="timeline-benefit">Beneficio: sabés qué es lo importante y cómo medirlo.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>Finanzas claras</h3>
+                        <div class="timeline-weeks">Semanas 3-4</div>
+                        <p>Instalamos caja diaria, conciliación y flujo de caja proyectado.</p>
+                        <div class="timeline-benefit">Beneficio: tenés control de tu dinero y previsión para decidir.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>Resultados y rutinas</h3>
+                        <div class="timeline-weeks">Semanas 5-6</div>
+                        <p>Armamos un Estado de Resultados claro y ponemos en marcha reuniones diarias, semanales y mensuales.</p>
+                        <div class="timeline-benefit">Beneficio: números confiables y un equipo que planifica y cumple.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>Roles y delegación</h3>
+                        <div class="timeline-weeks">Semanas 5-8</div>
+                        <p>Definimos estructura, roles y tableros de capacidad para evitar cuellos de botella.</p>
+                        <div class="timeline-benefit">Beneficio: el dueño deja de estar en todo y recupera tiempo.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <h3>Consolidación</h3>
+                        <div class="timeline-weeks">Semanas 9-12</div>
+                        <p>Validamos con auditoría financiera, stress test del rol del dueño y plan de continuidad.</p>
+                        <div class="timeline-benefit">Beneficio: la empresa avanza sola con un sistema ya instalado.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results">
+        <div class="container">
+            <h2>Qué resultados esperar</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-number">8-15</div>
+                    <div class="result-text">horas semanales liberadas del dueño/gerente</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">80-90%</div>
+                    <div class="result-text">de cumplimiento de tareas en fecha</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">5-15%</div>
+                    <div class="result-text">de reducción en gastos ocultos</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">30</div>
+                    <div class="result-text">días para tener números claros y confiables</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="diagnostico">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Próximo paso</h2>
+                <p>Agendá un diagnóstico inicial sin costo. En 30 minutos vemos tu situación y te mostramos cómo sería tu camino de transformación.</p>
+            </div>
+
+            <div class="form-container">
+                <div class="success-message" id="successMessage">
+                    <strong>¡Perfecto!</strong> Recibimos tu solicitud. Te contactaremos en las próximas 24 horas para coordinar el diagnóstico.
+                </div>
+                
+                <h3 class="form-title">Solicitar diagnóstico gratuito</h3>
+                <form id="diagnosticForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empresa">Empresa *</label>
+                        <input type="text" id="empresa" name="empresa" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cargo">Tu rol en la empresa *</label>
+                        <select id="cargo" name="cargo" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="dueño">Dueño/Socio</option>
+                            <option value="ceo">CEO</option>
+                            <option value="gerente">Gerente General</option>
+                            <option value="director">Director de Operaciones</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tamaño">Tamaño de la empresa *</label>
+                        <select id="tamaño" name="tamaño" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="5-15">5 a 15 empleados</option>
+                            <option value="16-50">16 a 50 empleados</option>
+                            <option value="51-100">51 a 100 empleados</option>
+                            <option value="100+">Más de 100 empleados</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="principal_desafio">¿Cuál es tu principal desafío ahora?</label>
+                        <textarea id="principal_desafio" name="principal_desafio" placeholder="Ej: Todo pasa por mí y no puedo delegar, no tengo números claros del negocio, mi equipo no cumple con los plazos..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Solicitar diagnóstico gratuito</button>
+                    
+                    <p class="privacy-note">
+                        Tus datos están protegidos. Solo los usaremos para contactarte sobre el diagnóstico solicitado.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Satori Hub. Transformación Empresarial.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para los enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Manejo del formulario
+        document.getElementById('diagnosticForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aquí normalmente enviarías los datos a tu servidor
+            // Por ahora mostramos mensaje de éxito
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simular envío (reemplazar con tu endpoint real)
+            console.log('Datos del formulario:', data);
+            
+            // Mostrar mensaje de éxito
+            document.getElementById('successMessage').classList.add('show');
+            this.reset();
+            
+            // Scroll al mensaje
+            document.getElementById('successMessage').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            // Opcional: Envío real a un servicio como Formspree, Netlify Forms, etc.
+            // fetch('https://formspree.io/f/TU_ID', {
+            //     method: 'POST',
+            //     body: formData,
+            //     headers: {
+            //         'Accept': 'application/json'
+            //     }
+            // });
+        });
+
+        // Efecto parallax sutil para los círculos de fondo
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const circles = document.querySelectorAll('.circle-element');
+            
+            circles.forEach((circle, index) => {
+                const speed = (index + 1) * 0.1;
+                circle.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
