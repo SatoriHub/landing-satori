@@ -3,872 +3,1361 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¿Tu empresa depende demasiado de vos? | Satori Hub</title>
-    <meta name="description" content="En 12 semanas instalamos un sistema de gestión simple, con procesos claros, números confiables y rutinas que sostienen el crecimiento.">
+    <title>Transformación Empresarial | Satori Hub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo-redondo.png">
+    <link rel="apple-touch-icon" href="images/logo-redondo.png">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TBCD2051JK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TBCD2051JK');
+    </script>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
             color: #444040;
-            background: #ffffff;
-            overflow-x: hidden;
+            background-color: #ffffff;
+            line-height: 1.6;
         }
-
-        /* Elementos geométricos de fondo */
-        .geometric-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: -1;
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
         }
-
-        .circle-element {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0.03;
-            background: #ff0000;
-        }
-
-        .circle-1 {
-            width: 600px;
-            height: 600px;
-            top: -200px;
-            right: -200px;
-        }
-
-        .circle-2 {
-            width: 300px;
-            height: 300px;
-            bottom: 10%;
-            left: -100px;
-        }
-
-        .circle-3 {
-            width: 150px;
-            height: 150px;
-            top: 60%;
-            right: 10%;
-        }
-
-        /* Container principal */
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
-
-        .container-narrow {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 20px;
+        .section {
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
         }
-
-        /* Tipografía para títulos */
-        h1, h2, .hero-text h1, .form-title {
-            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
-
-        /* Header */
-        .header {
+        
+        /* Navbar */
+        .navbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(68, 64, 64, 0.1);
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             z-index: 100;
-            padding: 20px 0;
+            padding: 15px 0;
         }
-
-        .header-content {
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-circle {
-            width: 32px;
-            height: 32px;
-            background: #ff0000;
-            border-radius: 50%;
-        }
-
-        .logo-text {
-            font-weight: 600;
-            font-size: 24px;
+        .navbar-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
             color: #444040;
-            letter-spacing: -0.5px;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .header-cta {
-            background: #ff0000;
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 4px;
-            font-weight: 500;
             text-decoration: none;
-            transition: all 0.3s ease;
         }
-
-        .header-cta:hover {
-            background: #cc0000;
-            transform: translateY(-1px);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 140px 0 80px;
-            position: relative;
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .hero-text h1 {
-            font-size: 64px;
-            font-weight: 700;
-            line-height: 1.1;
-            color: #444040;
-            margin-bottom: 24px;
-            letter-spacing: -2px;
-        }
-
-        .hero-highlight {
+        .navbar-logo .dot {
             color: #ff0000;
         }
-
-        .hero-subtitle {
-            font-size: 22px;
-            color: #666;
-            margin-bottom: 32px;
-            font-weight: 300;
-            line-height: 1.5;
-        }
-
-        .hero-cta {
-            background: #ff0000;
-            color: white;
-            padding: 18px 36px;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
+        .navbar-cta {
             display: inline-block;
+            background-color: #ff0000;
+            color: white;
+            padding: 12px 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
         }
-
-        .hero-cta:hover {
-            background: #cc0000;
+        .navbar-cta:hover {
+            background-color: #cc0000;
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3);
         }
-
-        .hero-visual {
-            position: relative;
+        
+        /* Buttons */
+        .btn-primary {
+            display: inline-block;
+            background-color: #ff0000;
+            color: white;
+            padding: 20px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4);
+        }
+        .text-brand-red {
+            color: #ff0000;
+        }
+        .text-brand-gray {
+            color: #444040;
+        }
+        .bg-brand-gray {
+            background-color: #444040;
+        }
+        .bg-light {
+            background: linear-gradient(to bottom, #ffffff, #f8f8f8);
+        }
+        .bg-gray {
+            background-color: #f8f8f8;
+        }
+        .accent-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            margin-left: 4px;
+        }
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #ff0000, transparent);
+            height: 2px;
+            width: 80px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Decorative circles */
+        .circle-decoration {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 0, 0, 0.15), rgba(255, 0, 0, 0.05));
+            pointer-events: none;
+            z-index: 0;
+        }
+        .circle-lg {
+            width: 400px;
             height: 400px;
         }
-
-        .hero-circle {
+        .circle-md {
+            width: 250px;
+            height: 250px;
+        }
+        .circle-sm {
+            width: 150px;
+            height: 150px;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, #ffffff, #f8f8f8);
+            margin-top: 70px;
+            padding: 40px 20px;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 55% 45%;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+        }
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+        .hero-content {
+            text-align: left;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        .checklist {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .checklist-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        .checklist-item::before {
+            content: "✓";
             position: absolute;
-            border-radius: 50%;
-            background: #ff0000;
-        }
-
-        .hero-circle-1 {
-            width: 200px;
-            height: 200px;
-            top: 50px;
-            right: 80px;
-            opacity: 0.8;
-        }
-
-        .hero-circle-2 {
-            width: 100px;
-            height: 100px;
-            top: 20px;
-            right: 20px;
-            opacity: 0.4;
-        }
-
-        .hero-circle-3 {
-            width: 60px;
-            height: 60px;
-            bottom: 80px;
-            left: 60px;
-            opacity: 0.6;
-        }
-
-        /* Problem Section */
-        .problem {
-            padding: 80px 0;
-            background: #fafafa;
-        }
-
-        .problem h2 {
-            font-size: 56px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 48px;
-            color: #444040;
-            letter-spacing: -1px;
-        }
-
-        .problem-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-            margin-bottom: 48px;
-        }
-
-        .problem-card {
-            background: white;
-            padding: 32px;
-            border-radius: 8px;
-            border-left: 4px solid #ff0000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .problem-card h3 {
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: #444040;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .problem-card p {
-            color: #666;
-            line-height: 1.6;
-            font-size: 16px;
-        }
-
-        .problem-conclusion {
-            text-align: center;
-            font-size: 20px;
+            left: 0;
             color: #ff0000;
-            font-weight: 500;
-            margin-top: 32px;
+            font-weight: bold;
+            font-size: 24px;
         }
-
-        /* Solution Section */
-        .solution {
-            padding: 80px 0;
-        }
-
-        .solution h2 {
-            font-size: 56px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 24px;
-            color: #444040;
-            letter-spacing: -1px;
-        }
-
-        .solution-subtitle {
-            text-align: center;
-            font-size: 20px;
-            color: #666;
-            margin-bottom: 64px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .method-steps {
+        .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
-            margin: 64px 0;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+            position: relative;
+            z-index: 1;
         }
-
-        .step-card {
+        .card {
             background: white;
             padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            border-top: 4px solid #ff0000;
-            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
         }
-
-        .step-number {
-            position: absolute;
-            top: -20px;
-            left: 40px;
-            width: 40px;
-            height: 40px;
-            background: #ff0000;
+        .card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .timeline-dot {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px #ff0000;
+            margin-top: 5px;
+        }
+        .timeline-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        .timeline-label {
+            font-size: 0.9rem;
+            color: #ff0000;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .timeline-desc {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        .timeline-result {
+            color: #ff0000;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        .stat-box {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #ff0000;
+            margin-bottom: 15px;
+        }
+        .stat-label {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #444040;
+            margin-bottom: 10px;
+        }
+        .stat-desc {
+            color: #666;
+            font-size: 1rem;
+        }
+        .cta-section {
+            background-color: #444040;
             color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .cta-section h3 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        .cta-section .btn-primary {
+            background: white;
+            color: #d91a1a;
+        }
+        .cta-section .btn-primary:hover {
+            background: #f5f5f5;
+        }
+        
+        /* FAQ Accordion */
+        .faq-item {
+            background: #f8f8f8;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #444040;
+            padding: 25px 35px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        .faq-question:hover {
+            background: #f0f0f0;
+        }
+        .faq-question::after {
+            content: "+";
+            font-size: 2rem;
+            color: #ff0000;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.8;
+            padding: 0 35px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 0 35px 25px 35px;
+        }
+        
+        .manifesto-section {
+            background-color: #2a2828;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .manifesto-text {
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .manifesto-highlight {
+            color: #ff0000;
+        }
+        footer {
+            background-color: #1a1818;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        footer h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        footer p {
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 600;
-            font-size: 18px;
-        }
-
-        .step-card h3 {
-            font-size: 28px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: #444040;
-            font-family: 'Space Grotesk', sans-serif;
-            margin-top: 8px;
-        }
-
-        .step-weeks {
-            font-size: 14px;
-            color: #ff0000;
-            font-weight: 500;
-            margin-bottom: 16px;
-        }
-
-        .step-card p {
-            color: #666;
-            margin-bottom: 16px;
-            line-height: 1.6;
-        }
-
-        .step-benefit {
-            font-style: italic;
-            color: #444040;
-            font-weight: 500;
-            font-size: 15px;
-        }
-
-        /* Results Section */
-        .results {
-            padding: 80px 0;
-            background: #444040;
-            color: white;
-        }
-
-        .results h2 {
-            font-size: 56px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 48px;
-            letter-spacing: -1px;
-        }
-
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 32px;
-        }
-
-        .result-card {
-            text-align: center;
-            padding: 32px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .result-number {
-            font-size: 48px;
-            font-weight: 700;
-            color: #ff0000;
-            margin-bottom: 12px;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .result-text {
-            font-size: 16px;
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: 80px 0;
-            background: #fafafa;
-        }
-
-        .cta-content {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .cta-section h2 {
-            font-size: 56px;
-            font-weight: 700;
-            margin-bottom: 24px;
-            color: #444040;
-            letter-spacing: -1px;
-        }
-
-        .cta-section p {
-            font-size: 20px;
-            color: #666;
-            margin-bottom: 48px;
-        }
-
-        /* Form */
-        .form-container {
-            max-width: 600px;
-            margin: 0 auto;
-            background: white;
-            padding: 48px;
-            border-radius: 12px;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .form-title {
-            font-size: 32px;
-            font-weight: 600;
-            text-align: center;
-            margin-bottom: 32px;
-            color: #444040;
-            letter-spacing: -0.5px;
-        }
-
-        .form-group {
-            margin-bottom: 24px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: #444040;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 14px;
-            border: 2px solid #eee;
-            border-radius: 4px;
-            font-size: 16px;
-            transition: border-color 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #ff0000;
-        }
-
-        .form-group textarea {
-            height: 120px;
-            resize: vertical;
-        }
-
-        .submit-btn {
-            width: 100%;
-            background: #ff0000;
-            color: white;
-            padding: 18px;
-            border: none;
-            border-radius: 4px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
             transition: all 0.3s ease;
+            text-decoration: none;
         }
-
-        .submit-btn:hover {
-            background: #cc0000;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3);
+        .whatsapp-float:hover {
+            background-color: #20ba5a;
+            transform: scale(1.1);
         }
-
-        .privacy-note {
-            font-size: 14px;
-            color: #666;
-            text-align: center;
-            margin-top: 16px;
-            line-height: 1.4;
-        }
-
-        /* Footer */
-        .footer {
-            background: #444040;
-            color: white;
-            padding: 32px 0;
+        .text-center {
             text-align: center;
         }
-
-        .footer p {
-            color: rgba(255, 255, 255, 0.7);
+        .mb-4 { margin-bottom: 20px; }
+        .mb-6 { margin-bottom: 30px; }
+        .mb-8 { margin-bottom: 40px; }
+        .mb-12 { margin-bottom: 60px; }
+        .mt-8 { margin-top: 40px; }
+        .mt-12 { margin-top: 60px; }
+        
+/* Tablets */
+    @media (max-width: 1024px) {
+        .hero h1 {
+            font-size: 3rem;
         }
+        .hero-subtitle {
+            font-size: 1.3rem;
+        }
+        .card {
+            padding: 30px;
+        }
+        .hero .container {
+            gap: 40px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+        }
+        .hero-subtitle {
+            font-size: 1.3rem;
+        }
+        /* Iceberg responsive - Tablets */
+        
+        /* Iceberg un poco más pequeño */
+        .section img[alt="Metodología Iceberg"] {
+            max-width: 550px !important;
+        }
+        
+        /* Textos laterales más compactos */
+        .section [style*="position: absolute"] div[style*="max-width: 280px"] {
+            max-width: 240px !important;
+        }
+        
+        /* Líneas conectoras más cortas */
+        .section [style*="position: absolute"] > div[style*="width: 100px"] {
+            width: 80px !important;
+        }
+        
+        /* Ajustar fuentes ligeramente */
+        .section [style*="position: absolute"] h3 {
+            font-size: 1rem !important;
+        }
+        .section [style*="position: absolute"] p {
+            font-size: 0.88rem !important;
+        }
+    }
 
-        /* Success message */
-        .success-message {
-            display: none;
-            background: #d4edda;
-            color: #155724;
-            padding: 24px;
-            border-radius: 8px;
-            border: 1px solid #c3e6cb;
+/* Mobile y tablets pequeñas */
+    @media (max-width: 768px) {
+        .section {
+            padding: 60px 15px;
+        }
+        .grid-2 {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .hero {
+            margin-top: 60px;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            line-height: 1.3;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+        .hero-tagline {
+            font-size: 1rem;
+        }
+        h2 {
+            font-size: 2rem !important;
+        }
+        .cta-section h3,
+        .manifesto-text {
+            font-size: 1.6rem !important;
+        }
+        .card {
+            padding: 25px;
+        }
+        .card-title {
+            font-size: 1.05rem;
+        }
+        .timeline-item {
+            flex-direction: column;
+            gap: 15px;
+        }
+        .timeline-content h3 {
+            font-size: 1.4rem;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+        }
+        .stat-label {
+            font-size: 1.2rem;
+        }
+        .btn-primary {
+            padding: 16px 32px;
+            font-size: 1rem;
+        }
+        .faq-question {
+            font-size: 1.05rem;
+            padding: 20px 25px;
+        }
+        .faq-answer {
+            padding: 0 25px;
+            font-size: 1rem;
+        }
+        .faq-answer.active {
+            padding: 0 25px 20px 25px;
+        }
+        .navbar-logo {
+            font-size: 1.2rem;
+        }
+        .navbar-cta {
+            padding: 10px 18px;
+            font-size: 0.85rem;
+        }
+        .whatsapp-float {
+            width: 55px;
+            height: 55px;
+            bottom: 20px;
+            right: 20px;
+        }
+        .hero .container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+        }
+        .hero-content {
             text-align: center;
-            margin-bottom: 24px;
         }
-
-        .success-message.show {
-            display: block;
+        .hero-image-wrapper {
+            order: -1; /* Imagen arriba en móviles */
         }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-                text-align: center;
-            }
-
-            .hero-text h1 {
-                font-size: 42px;
-            }
-
-            .problem h2, .solution h2, .results h2, .cta-section h2 {
-                font-size: 36px;
-            }
-
-            .hero-visual {
-                height: 300px;
-            }
-
-            .method-steps {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .problem-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-
-            .problem-card, .step-card {
-                padding: 24px;
-            }
-
-            .results-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 24px;
-            }
-
-            .result-number {
-                font-size: 36px;
-            }
-
-            .form-container {
-                padding: 32px 20px;
-            }
-
-            .container {
-                padding: 0 16px;
-            }
-
-            .header-cta {
-                display: none;
-            }
+        
+        /* Iceberg responsive - Tablet/Mobile */
+        /* Mostrar números dentro del iceberg en mobile */
+        .iceberg-layer-number {
+            display: flex !important;
         }
-
-        @media (max-width: 480px) {
-            .hero-text h1 {
-                font-size: 32px;
-            }
-
-            .problem h2, .solution h2, .results h2, .cta-section h2 {
-                font-size: 28px;
-            }
-
-            .results-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .step-card h3 {
-                font-size: 22px;
-            }
+        
+        /* Ajustar contenedor */
+        .section > div > div[style*="display: flex; justify-content: center"] {
+            flex-direction: column !important;
+            align-items: center !important;
         }
+        
+        /* Iceberg más pequeño pero visible */
+        .section img[alt="Metodología Iceberg"] {
+            max-width: 350px !important;
+            margin: 0 auto 40px !important;
+        }
+        
+        /* Pasos: convertir a lista vertical limpia */
+        .iceberg-step {
+            position: relative !important;
+            left: auto !important;
+            right: auto !important;
+            top: auto !important;
+            margin: 0 auto 25px !important;
+            max-width: 100% !important;
+            padding: 0 20px !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: flex-start !important;
+            gap: 15px !important;
+        }
+        
+        /* Ocultar líneas conectoras en mobile */
+        .iceberg-step > div[style*="width: 100px"] {
+            display: none !important;
+        }
+        
+        /* Círculos con números */
+        .iceberg-step > div[style*="width: 38px"] {
+            margin-top: 2px;
+        }
+        
+        /* Textos siempre alineados a la izquierda */
+        .iceberg-step div[style*="text-align: right"] {
+            text-align: left !important;
+        }
+        
+        .iceberg-step div[style*="max-width: 280px"] {
+            max-width: 100% !important;
+        }
+        /* Espacio entre iceberg y textos */
+        #iceberg-container {
+            margin-bottom: 80px !important;
+        }
+        /* Números dentro del iceberg más pequeños en mobile */
+        .iceberg-layer-number {
+            display: flex !important;
+            width: 35px !important;
+            height: 35px !important;
+            font-size: 1.05rem !important;
+            border: 2px solid white !important;
+        }
+    }
+    
+
+/* Móviles pequeños */
+    @media (max-width: 480px) {
+        .hero-image-wrapper {
+            max-width: 100%;
+        }
+        .hero h1 {
+            font-size: 1.75rem;
+        }
+        .hero-subtitle {
+            font-size: 1rem;
+        }
+        h2 {
+            font-size: 1.75rem !important;
+        }
+        .cta-section h3,
+        .manifesto-text {
+            font-size: 1.4rem !important;
+        }
+        .btn-primary {
+            padding: 14px 28px;
+            font-size: 0.95rem;
+        }
+        .card {
+            padding: 20px;
+        }
+        .stat-box {
+            padding: 30px 20px;
+        }
+        .stat-number {
+            font-size: 2rem;
+        }
+        .timeline-content h3 {
+            font-size: 1.2rem;
+        }
+        .faq-question {
+            font-size: 0.95rem;
+            padding: 18px 20px;
+        }
+        .navbar-cta {
+            padding: 8px 15px;
+            font-size: 0.8rem;
+        }
+        .whatsapp-float {
+            width: 50px;
+            height: 50px;
+        }
+        /* Iceberg responsive - Mobile pequeño */
+        
+        /* Iceberg aún más pequeño */
+        .section img[alt="Metodología Iceberg"] {
+            max-width: 280px !important;
+        }
+        
+        /* Números en capas más pequeños */
+        .iceberg-layer-number {
+            width: 38px !important;
+            height: 38px !important;
+            font-size: 1.1rem !important;
+            border: 2px solid white !important;
+        }
+        
+        /* Textos más pequeños */
+        .section [style*="position: absolute"] h3 {
+            font-size: 0.95rem !important;
+        }
+        .section [style*="position: absolute"] p {
+            font-size: 0.85rem !important;
+        }
+        
+        /* Círculos laterales más pequeños */
+        .section [style*="position: absolute"] > div[style*="width: 38px"] {
+            width: 32px !important;
+            height: 32px !important;
+            font-size: 0.95rem !important;
+        }
+        
+        /* Ajustar padding texto final */
+        .section > div > div[style*="padding: 35px 45px"] {
+            padding: 25px 25px !important;
+        }
+        .section > div > div[style*="padding: 35px 45px"] p {
+            font-size: 1.1rem !important;
+        }
+        /* Números en capas aún más pequeños en mobile pequeño */
+        .iceberg-layer-number {
+            width: 30px !important;
+            height: 30px !important;
+            font-size: 0.95rem !important;
+            border: 2px solid white !important;
+        }
+    }
     </style>
 </head>
 <body>
-    <!-- Elementos geométricos de fondo -->
-    <div class="geometric-bg">
-        <div class="circle-element circle-1"></div>
-        <div class="circle-element circle-2"></div>
-        <div class="circle-element circle-3"></div>
-    </div>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <div class="logo-circle"></div>
-                    <div class="logo-text">SATORI HUB</div>
-                </div>
-                <a href="#diagnostico" class="header-cta">Diagnóstico Gratuito</a>
-            </div>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="#" class="navbar-logo">
+                <img src="images/logo.png" alt="Satori Hub" style="height: 40px;">
+            </a>
+            <a href="https://wa.me/5493814062555?text=Hola!%20Me%20interesa%20el%20diagnóstico%20gratuito%20de%20Transformación%20Empresarial." 
+               target="_blank" 
+               class="navbar-cta">
+                Contacto
+            </a>
         </div>
-    </header>
+    </nav>
 
-    <!-- Hero Section -->
+    <!-- HERO SECTION -->
     <section class="hero">
-        <div class="container">
+        <!-- Decorative circles -->
+        <!-- <div class="circle-decoration circle-lg" style="top: 10%; right: -100px;"></div>
+        <div class="circle-decoration circle-md" style="bottom: 15%; left: -80px;"></div> -->
+        
+        <div class="container fade-in-up">
+            <!-- Contenido a la IZQUIERDA -->
             <div class="hero-content">
-                <div class="hero-text">
-                    <h1>¿Tu empresa <span class="hero-highlight">depende demasiado de vos?</span></h1>
-                    <p class="hero-subtitle">En 12 semanas trabajamos con vos y tu equipo para ordenar procesos, números y rutinas. No te damos un informe: construimos juntos el cambio.</p>
-                    <a href="#diagnostico" class="hero-cta">Diagnóstico gratuito de 30 minutos</a>
-                </div>
-                <div class="hero-visual">
-                    <div class="hero-circle hero-circle-1"></div>
-                    <div class="hero-circle hero-circle-2"></div>
-                    <div class="hero-circle hero-circle-3"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Problem Section -->
-    <section class="problem">
-        <div class="container">
-            <h2>Te suena esto</h2>
-            <div class="problem-grid">
-                <div class="problem-card">
-                    <h3>Todo pasa por vos</h3>
-                    <p>Tu equipo trabaja, pero sin vos nada avanza. Estás en cada decisión y cada urgencia.</p>
-                </div>
-                <div class="problem-card">
-                    <h3>Corrés sin planificación</h3>
-                    <p>Tu día son solo urgencias. Apagás incendios, pero no tenés foco ni dirección estratégica.</p>
-                </div>
-                <div class="problem-card">
-                    <h3>No tenés números claros</h3>
-                    <p>Las decisiones las tomás por intuición porque los datos no son confiables.</p>
-                </div>
-            </div>
-            <p class="problem-conclusion">Si algo de esto te pasa, ya sabés que necesitás orden para crecer.</p>
-        </div>
-    </section>
-
-    <!-- Solution Section -->
-    <section class="solution">
-        <div class="container">
-            <h2>La Transformación</h2>
-            <p class="solution-subtitle">No te damos un PowerPoint y nos vamos. Trabajamos codo a codo con vos y tu equipo hasta que el cambio funcione de verdad.</p>
+                <h1>
+                    Si tu empresa depende<br>demasiado de vos,<br>
+                    <span class="text-brand-red">estás en el lugar correcto</span><span class="accent-dot"></span>
+                </h1>
+                
+                <p class="hero-tagline">
+                    En 12 semanas trabajamos con vos y tu equipo<br>
+                    <strong>para ordenar procesos, números y rutinas.</strong>
+                </p>
             
-            <div class="method-steps">
-                <div class="step-card">
-                    <div class="step-number">1</div>
-                    <h3>Orden y claridad</h3>
-                    <div class="step-weeks">Semanas 1-4</div>
-                    <p>Identificamos procesos críticos, ordenamos tus números y definimos qué medir. Trabajamos juntos para que sepas dónde estás parado.</p>
-                    <div class="step-benefit">Beneficio: tenés control real de tu negocio.</div>
-                </div>
-
-                <div class="step-card">
-                    <div class="step-number">2</div>
-                    <h3>Estructura que funciona</h3>
-                    <div class="step-weeks">Semanas 5-8</div>
-                    <p>Armamos rutinas, definimos roles claros y creamos tableros para que puedas delegar. Te acompañamos hasta que tu equipo funcione solo.</p>
-                    <div class="step-benefit">Beneficio: dejás de estar en todo y tu equipo avanza.</div>
-                </div>
-
-                <div class="step-card">
-                    <div class="step-number">3</div>
-                    <h3>Autonomía sostenible</h3>
-                    <div class="step-weeks">Semanas 9-12</div>
-                    <p>Validamos el sistema con stress test, auditoría y plan de continuidad para que funcione solo.</p>
-                    <div class="step-benefit">Beneficio: la empresa avanza sin depender de vos.</div>
-                </div>
+                
+                <!-- CTA Principal -->
+                <a href="https://wa.me/5493814062555?text=Hola!%20Me%20interesa%20el%20diagnóstico%20gratuito%20de%20Transformación%20Empresarial.%20Mi%20empresa%20es%20[industria]%20y%20tenemos%20[cantidad]%20personas%20en%20el%20equipo." 
+                target="_blank"
+                class="btn-primary">
+                    Agendá tu diagnóstico gratuito →
+                </a>
+            </div>
+            
+            <!-- Imagen a la DERECHA -->
+            <div class="hero-image-wrapper">
+                <img src="images/montana_satori.png" alt="Transformación Empresarial" class="hero-image">
             </div>
         </div>
     </section>
 
-    <!-- Results Section -->
-    <section class="results">
+    <!-- DOLOR AMPLIFICADO -->
+    <section class="section bg-white">
+        <!-- Decorative circles -->
+        <div class="circle-decoration circle-sm" style="top: 20%; right: 5%; opacity: 0.6;"></div>
+        
         <div class="container">
-            <h2>Qué resultados esperar</h2>
-            <div class="results-grid">
-                <div class="result-card">
-                    <div class="result-number">8-15</div>
-                    <div class="result-text">horas semanales liberadas del dueño/gerente</div>
+            <div class="section-divider"></div>
+            <h2 class="text-center mb-12" style="font-size: 2.5rem;">
+                ¿Te suena familiar?
+            </h2>
+            
+            <div class="checklist">
+                <div class="checklist-item">
+                    <strong>Todo pasa por vos</strong> y nunca alcanza el tiempo
                 </div>
-                <div class="result-card">
-                    <div class="result-number">80-90%</div>
-                    <div class="result-text">de cumplimiento de tareas en fecha</div>
+                <div class="checklist-item">
+                    <strong>Tu equipo trabaja</strong>, pero no sabés si lo importante avanza
                 </div>
-                <div class="result-card">
-                    <div class="result-number">5-15%</div>
-                    <div class="result-text">de reducción en gastos ocultos</div>
+                <div class="checklist-item">
+                    <strong>Vivís apagando incendios</strong> en vez de construir
                 </div>
-                <div class="result-card">
-                    <div class="result-number">30</div>
-                    <div class="result-text">días para tener números claros y confiables</div>
+                <div class="checklist-item">
+                    <strong>No tenés claridad en los números</strong> para decidir con seguridad
                 </div>
+                <div class="checklist-item">
+                    <strong>La empresa funciona</strong>... pero depende mucho de tu presencia
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p style="font-size: 2rem; font-weight: 600; font-style: italic;">
+                    Ese cansancio no es falta de voluntad.<br>
+                    <span class="text-brand-red">Es falta de foco.</span>
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section" id="diagnostico">
+    <!-- SOLUCIÓN (EL "DESPUÉS") -->
+    <section class="section bg-gray">
+        <!-- Decorative circles -->
+        <div class="circle-decoration circle-md" style="top: 10%; left: -100px;"></div>
+        <div class="circle-decoration circle-sm" style="bottom: 10%; right: 10%;"></div>
+        
         <div class="container">
-            <div class="cta-content">
-                <h2>Próximo paso</h2>
-                <p>Agendá un diagnóstico inicial sin costo. En 30 minutos vemos tu situación y te mostramos cómo sería tu camino de transformación.</p>
-            </div>
-
-            <div class="form-container">
-                <div class="success-message" id="successMessage">
-                    <strong>¡Perfecto!</strong> Recibimos tu solicitud. Te contactaremos en las próximas 24 horas para coordinar el diagnóstico.
+            <div class="section-divider"></div>
+            <h2 class="text-center mb-12" style="font-size: 2.5rem;">
+                Imaginá esto:
+            </h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <svg class="card-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="28" fill="#fff0f0"/>
+                        <circle cx="32" cy="32" r="20" stroke="#ff0000" stroke-width="2.5"/>
+                        <path d="M32 20v12l8 8" stroke="#ff0000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="32" cy="32" r="2" fill="#ff0000"/>
+                    </svg>
+                    <p class="card-title">
+                        <strong>Liberás más de 10 horas por semana</strong> para pensar estrategia y vender más
+                    </p>
                 </div>
                 
-                <h3 class="form-title">Solicitar diagnóstico gratuito</h3>
-                <form id="diagnosticForm">
-                    <div class="form-group">
-                        <label for="nombre">Nombre completo *</label>
-                        <input type="text" id="nombre" name="nombre" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="empresa">Empresa *</label>
-                        <input type="text" id="empresa" name="empresa" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="cargo">Tu rol en la empresa *</label>
-                        <select id="cargo" name="cargo" required>
-                            <option value="">Seleccionar...</option>
-                            <option value="dueño">Dueño/Socio</option>
-                            <option value="ceo">CEO</option>
-                            <option value="gerente">Gerente General</option>
-                            <option value="director">Director de Operaciones</option>
-                            <option value="otro">Otro</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email *</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="telefono">Teléfono *</label>
-                        <input type="tel" id="telefono" name="telefono" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="tamaño">Tamaño de la empresa *</label>
-                        <select id="tamaño" name="tamaño" required>
-                            <option value="">Seleccionar...</option>
-                            <option value="5-15">5 a 15 empleados</option>
-                            <option value="16-50">16 a 50 empleados</option>
-                            <option value="51-100">51 a 100 empleados</option>
-                            <option value="100+">Más de 100 empleados</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="principal_desafio">¿Cuál es tu principal desafío ahora?</label>
-                        <textarea id="principal_desafio" name="principal_desafio" placeholder="Ej: Todo pasa por mí y no puedo delegar, no tengo números claros del negocio..."></textarea>
-                    </div>
-
-                    <button type="submit" class="submit-btn">Solicitar diagnóstico gratuito</button>
-                    
-                    <p class="privacy-note">
-                        Tus datos están protegidos. Solo los usaremos para contactarte sobre el diagnóstico solicitado.
+                <div class="card">
+                    <svg class="card-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="28" fill="#fff0f0"/>
+                        <circle cx="32" cy="22" r="6" stroke="#ff0000" stroke-width="2.5"/>
+                        <path d="M20 44c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="#ff0000" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="20" cy="24" r="4" stroke="#ff0000" stroke-width="2"/>
+                        <circle cx="44" cy="24" r="4" stroke="#ff0000" stroke-width="2"/>
+                        <path d="M12 44c0-4.418 3.582-8 8-8M44 36c4.418 0 8 3.582 8 8" stroke="#ff0000" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <p class="card-title">
+                        <strong>Tu equipo sabe qué hacer</strong> sin preguntarte cada 5 minutos
                     </p>
-                </form>
+                </div>
+                
+                <div class="card">
+                    <svg class="card-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="28" fill="#fff0f0"/>
+                        <path d="M16 44l8-10 6 6 10-12 8 6" stroke="#ff0000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="24" cy="34" r="2.5" fill="#ff0000"/>
+                        <circle cx="30" cy="40" r="2.5" fill="#ff0000"/>
+                        <circle cx="40" cy="28" r="2.5" fill="#ff0000"/>
+                        <circle cx="48" cy="34" r="2.5" fill="#ff0000"/>
+                        <path d="M16 16v32M16 48h32" stroke="#ff0000" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <p class="card-title">
+                        <strong>Ves los números clave en tiempo real</strong> y decidís con confianza
+                    </p>
+                </div>
+                
+                <div class="card">
+                    <svg class="card-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="28" fill="#fff0f0"/>
+                        <rect x="18" y="22" width="28" height="24" rx="2" stroke="#ff0000" stroke-width="2.5"/>
+                        <path d="M26 18v8M38 18v8" stroke="#ff0000" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M18 30h28" stroke="#ff0000" stroke-width="2"/>
+                        <circle cx="26" cy="36" r="1.5" fill="#ff0000"/>
+                        <circle cx="32" cy="36" r="1.5" fill="#ff0000"/>
+                        <circle cx="38" cy="36" r="1.5" fill="#ff0000"/>
+                        <circle cx="26" cy="41" r="1.5" fill="#ff0000"/>
+                        <circle cx="32" cy="41" r="1.5" fill="#ff0000"/>
+                    </svg>
+                    <p class="card-title">
+                        <strong>Las reuniones tienen sentido:</strong> agenda, resultados, responsables
+                    </p>
+                </div>
+            </div>
+            
+            <div style="background-color: #444040; color: white; text-align: center; padding: 80px 20px; margin: 60px 0 0 0; width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw;">
+                <p style="font-size: 2.5rem; font-weight: 600; line-height: 1.5; max-width: 900px; margin: 0 auto;">
+                    No venimos a decirte qué hacer.<br>
+                    Venimos a construir con vos, <span style="color: #ff0000;">desde adentro.</span>
+                </p>
+            </div>
+    </section>
+
+    <!-- METODOLOGÍA: CÓMO LO HACEMOS - ICEBERG -->
+    <section class="section bg-white">
+        <div class="container" style="max-width: 1200px;">
+            <div class="section-divider"></div>
+            <h2 class="text-center mb-8" style="font-size: 2.5rem;">
+                Cómo lo hacemos
+            </h2>
+            
+            <p style="font-size: 1.3rem; text-align: center; color: #666; max-width: 800px; margin: 0 auto 60px; line-height: 1.6;">
+                En 12 semanas, tu empresa empieza a funcionar con foco, método y resultados.
+            </p>
+            
+            <!-- Contenedor del Iceberg con textos alternados -->
+            <div style="position: relative; max-width: 1100px; margin: 0 auto 80px; display: flex; justify-content: center; align-items: center;">
+                
+                <!-- Imagen del iceberg CENTRADA Y MÁS GRANDE -->
+                <div id="iceberg-container" style="position: relative; width: 650px; flex-shrink: 0;">
+                    <img src="images/iceberg-satori.png" alt="Metodología Iceberg" style="width: 100%; height: auto; display: block;">
+                    
+                    <!-- Líneas divisorias blancas -->
+                    <div style="position: absolute; top: 52%; left: 10%; right: 10%; height: 3px; background-color: #ffffff; opacity: 0.9;"></div>
+                    <div style="position: absolute; top: 67%; left: 8%; right: 8%; height: 3px; background-color: #ffffff; opacity: 0.9;"></div>
+                    <div style="position: absolute; top: 82%; left: 12%; right: 12%; height: 3px; background-color: #ffffff; opacity: 0.9;"></div>
+                    
+                    <!-- Números en cada capa (visibles en mobile) -->
+                    <div class="iceberg-layer-number" style="position: absolute; top: 15%; left: 50%; transform: translateX(-50%); width: 45px; height: 45px; background-color: rgba(255, 0, 0, 0.9); border-radius: 50%; display: none; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.3); border: 3px solid white;">
+                        5
+                    </div>
+                    <div class="iceberg-layer-number" style="position: absolute; top: 46%; left: 50%; transform: translateX(-50%); width: 45px; height: 45px; background-color: rgba(255, 0, 0, 0.9); border-radius: 50%; display: none; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.3); border: 3px solid white;">
+                        4
+                    </div>
+                    <div class="iceberg-layer-number" style="position: absolute; top: 59.5%; left: 50%; transform: translateX(-50%); width: 45px; height: 45px; background-color: rgba(255, 0, 0, 0.9); border-radius: 50%; display: none; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.3); border: 3px solid white;">
+                        3
+                    </div>
+                    <div class="iceberg-layer-number" style="position: absolute; top: 74.5%; left: 50%; transform: translateX(-50%); width: 45px; height: 45px; background-color: rgba(255, 0, 0, 0.9); border-radius: 50%; display: none; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.3); border: 3px solid white;">
+                        2
+                    </div>
+                    <div class="iceberg-layer-number" style="position: absolute; top: 89%; left: 50%; transform: translateX(-50%); width: 45px; height: 45px; background-color: rgba(255, 0, 0, 0.9); border-radius: 50%; display: none; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.3); border: 3px solid white;">
+                        1
+                    </div>
+                </div>
+                
+                <!-- PASO 1 - Abajo (DERECHA) - PRIMERO EN MOBILE -->
+                <div class="iceberg-step" style="position: absolute; top: 80%; right: -20px; display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 100px; height: 2px; background-color: #ff0000; opacity: 0.4;"></div>
+                    <div style="width: 38px; height: 38px; background-color: #ff0000; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(255,0,0,0.3);">
+                        1
+                    </div>
+                    <div style="max-width: 280px;">
+                        <h3 style="font-size: 1.05rem; margin-bottom: 6px; font-weight: 700; color: #444040;">
+                            Entendemos cómo están trabajando hoy
+                        </h3>
+                        <p style="color: #666; font-size: 0.9rem; line-height: 1.4;">
+                            Vemos procesos reales, tareas clave y dónde se pierde tiempo.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- PASO 2 - (IZQUIERDA) -->
+                <div class="iceberg-step" style="position: absolute; top: 71%; left: -20px; display: flex; flex-direction: row-reverse; align-items: center; gap: 12px;">
+                    <div style="width: 100px; height: 2px; background-color: #ff0000; opacity: 0.4;"></div>
+                    <div style="width: 38px; height: 38px; background-color: #ff0000; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(255,0,0,0.3);">
+                        2
+                    </div>
+                    <div style="max-width: 280px; text-align: right;">
+                        <h3 style="font-size: 1.05rem; margin-bottom: 6px; font-weight: 700; color: #444040;">
+                            Definimos las prioridades
+                        </h3>
+                        <p style="color: #666; font-size: 0.9rem; line-height: 1.4;">
+                            No se puede mejorar todo a la vez, es clave hacer foco en lo que más impacto genera.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- PASO 3 - (DERECHA) -->
+                <div class="iceberg-step" style="position: absolute; top: 56%; right: -20px; display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 100px; height: 2px; background-color: #ff0000; opacity: 0.4;"></div>
+                    <div style="width: 38px; height: 38px; background-color: #ff0000; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(255,0,0,0.3);">
+                        3
+                    </div>
+                    <div style="max-width: 280px;">
+                        <h3 style="font-size: 1.05rem; margin-bottom: 6px; font-weight: 700; color: #444040;">
+                            Clarificamos tus números
+                        </h3>
+                        <p style="color: #666; font-size: 0.9rem; line-height: 1.4;">
+                            Flujo de caja, márgenes, resultado. Automático y visible, sin depender de terceros.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- PASO 4 - (IZQUIERDA) -->
+                <div class="iceberg-step" style="position: absolute; top: 41%; left: -20px; display: flex; flex-direction: row-reverse; align-items: center; gap: 12px;">
+                    <div style="width: 100px; height: 2px; background-color: #ff0000; opacity: 0.4;"></div>
+                    <div style="width: 38px; height: 38px; background-color: #ff0000; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(255,0,0,0.3);">
+                        4
+                    </div>
+                    <div style="max-width: 280px; text-align: right;">
+                        <h3 style="font-size: 1.05rem; margin-bottom: 6px; font-weight: 700; color: #444040;">
+                            Acomodamos roles y reuniones
+                        </h3>
+                        <p style="color: #666; font-size: 0.9rem; line-height: 1.4;">
+                            Cada persona entiende su función y los temas se trabajan con método.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- PASO 5 - Arriba (DERECHA) - ÚLTIMO EN MOBILE -->
+                <div class="iceberg-step" style="position: absolute; top: 25%; right: -20px; display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 100px; height: 2px; background-color: #ff0000; opacity: 0.4;"></div>
+                    <div style="width: 38px; height: 38px; background-color: #ff0000; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(255,0,0,0.3);">
+                        5
+                    </div>
+                    <div style="max-width: 280px;">
+                        <h3 style="font-size: 1.05rem; margin-bottom: 6px; font-weight: 700; color: #ff0000;">
+                            Sistema andando
+                        </h3>
+                        <p style="color: #666; font-size: 0.9rem; line-height: 1.4;">
+                            En la semana 12, la empresa opera con orden, previsibilidad y autonomía.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Texto final con referencia al iceberg -->
+            <div style="background-color: #f8f8f8; border-left: 4px solid #ff0000; padding: 35px 45px; border-radius: 8px; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.3rem; color: #444040; line-height: 1.7; font-weight: 500; text-align: center;">
+                    La transformación empieza en las bases,<br>
+                    <span style="color: #ff0000; font-weight: 600;">el resultado se ve en la superficie.</span>
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <!-- RESULTADOS TANGIBLES -->
+    <section class="section bg-gray">
         <div class="container">
-            <p>&copy; 2024 Satori Hub. Transformación Empresarial.</p>
+            <div class="section-divider"></div>
+            <h2 class="text-center mb-12" style="font-size: 2.5rem;">
+                Qué resultados esperar
+            </h2>
+            
+            <div class="grid-2">
+                <div class="stat-box">
+                    <div class="stat-number">+8 a +15</div>
+                    <div class="stat-label">Horas semanales recuperadas para el líder</div>
+                    <div class="stat-desc">Para enfocarse en decisiones estratégicas y ventas, no en apagar incendios.</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">80-90%</div>
+                    <div class="stat-label">de cumplimiento en tareas y deadlines</div>
+                    <div class="stat-desc">Los equipos comienzan a cumplir compromisos con consistencia y foco, reduciendo desvíos y retrabajos.</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">5-15%</div>
+                    <div class="stat-label">de reducción en costos ocultos</div>
+                    <div class="stat-desc">Al tener visibilidad de los números, emergen ineficiencias y oportunidades que impactan directo en el resultado económico.</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">30 días</div>
+                    <div class="stat-label">para tener los primeros resultados,</div>
+                    <div class="stat-desc">Equipo enfocado en lo que más impacto genera y números claros para decidir con confianza.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA INTERMEDIO -->
+    <section class="cta-section">
+        <div class="container" style="max-width: 900px;">
+            <h3>
+                ¿Querés ver cómo sería esto en tu empresa?
+            </h3>
+            <p>
+                Agendamos 30 minutos, vemos tu situación actual<br>y te mostramos el camino específico para tu caso.
+            </p>
+            <a href="https://wa.me/5493814062555?text=Hola!%20Me%20interesa%20el%20diagnóstico%20gratuito%20de%20Transformación%20Empresarial.%20Mi%20empresa%20es%20[industria]%20y%20tenemos%20[cantidad]%20personas%20en%20el%20equipo." 
+               target="_blank"
+               class="btn-primary">
+                Agendá tu diagnóstico gratuito →
+            </a>
+        </div>
+    </section>
+
+    <!-- OBJECIONES (FAQ) -->
+    <section class="section bg-white">
+        <div class="container" style="max-width: 900px;">
+            <div class="section-divider"></div>
+            <h2 class="text-center mb-12" style="font-size: 2.5rem;">
+                Preguntas que siempre nos hacen
+            </h2>
+            
+            <div>
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        ¿No es esto demasiado estructurado para mi empresa?
+                    </div>
+                    <div class="faq-answer">
+                        Todo lo contrario. Si hoy tenés caos, necesitás estructura. <strong>Simple, no rígida.</strong> El sistema se adapta a tu volumen y prioridades, pero seguimos el mismo proceso porque sabemos que funciona.
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        ¿Mi equipo va a tener que dedicarle mucho tiempo?
+                    </div>
+                    <div class="faq-answer">
+                        Las primeras 4 semanas son más intensas (diagnóstico y puesta en marcha). Después, <strong>2-4 horas semanales</strong> para rutinas que quedan instaladas. Es una inversión que recuperan con creces en eficiencia.
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        ¿Qué pasa cuando termina el proyecto?
+                    </div>
+                    <div class="faq-answer">
+                        <strong>Dejamos el sistema funcionando.</strong> Tu equipo sabe operarlo. Las herramientas quedan instaladas. Ofrecemos soporte opcional, pero la idea es que NO dependas de nosotros.
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        ¿Esto funciona para mi industria?
+                    </div>
+                    <div class="faq-answer">
+                        El método es transversal. Funciona en <strong>manufactura, servicios, tecnología, comercio, agro, construcción.</strong> Lo que cambia son los indicadores específicos y los procesos críticos, pero los 5 pilares aplican a toda pyme.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const isActive = answer.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.faq-question').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked FAQ if it wasn't active
+            if (!isActive) {
+                answer.classList.add('active');
+                element.classList.add('active');
+            }
+        }
+    </script>
+
+    <!-- CTA FINAL -->
+    <section class="section bg-light">
+        <div class="container text-center" style="max-width: 900px;">
+            <div class="section-divider"></div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px;">
+                Transformá tu empresa<br>en 12 semanas
+            </h2>
+            
+            <p style="font-size: 1.3rem; color: #666; margin-bottom: 50px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                El primer paso es un <strong>diagnóstico sin cargo.</strong><br>
+                Hablamos 30 minutos, vemos tu situación y te decimos si esto es para vos.
+            </p>
+            
+            <!-- CTA Principal -->
+            <a href="https://wa.me/5493814062555?text=Hola!%20Me%20interesa%20el%20diagnóstico%20gratuito%20de%20Transformación%20Empresarial.%20Mi%20empresa%20es%20[industria]%20y%20tenemos%20[cantidad]%20personas%20en%20el%20equipo." 
+               target="_blank"
+               class="btn-primary"
+               style="font-size: 1.2rem; padding: 25px 50px;">
+                Agendá tu diagnóstico gratuito →
+            </a>
+            
+            <!-- Cierre emocional -->
+            <div class="mt-12">
+                <p style="font-size: 1.5rem; color: #555; font-style: italic; line-height: 1.8;">
+                    "Si llegaste hasta acá, es porque algo tiene que cambiar.<br>
+                    <span class="text-brand-red" style="font-weight: 600;">El sistema que necesitás ya existe.</span><br>
+                    Solo falta instalarlo."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto-section">
+        <div class="container">
+            <p class="manifesto-text">
+                Porque lo que <span class="manifesto-highlight">se ordena adentro</span>,<br>
+                se refleja afuera.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="mb-6">
+                <img src="images/logo-white-red.png" alt="Satori Hub" style="height: 50px; margin-bottom: 20px;">
+            </div>
+            <p style="color: #999; margin-bottom: 30px;">
+                Transformamos ideas, desafíos y oportunidades en acciones ágiles<br>
+                que alinean personas, procesos y objetivos para generar valor real.
+            </p>
+            
+            <!-- Contacto -->
+            <div style="margin-bottom: 25px;">
+                <p style="color: #999; margin-bottom: 10px;">
+                    <strong style="color: #fff;">Email:</strong> 
+                    <a href="mailto:conectar@satorihub.com.ar" style="color: #ff0000; text-decoration: none; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                        conectar@satorihub.com.ar
+                    </a>
+                </p>
+                <p style="color: #999; margin-bottom: 10px;">
+                    <strong style="color: #fff;">Web:</strong> 
+                    <a href="https://satorihub.com.ar/" target="_blank" rel="noopener" style="color: #ff0000; text-decoration: none; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                        satorihub.com.ar
+                    </a>
+                </p>
+            </div>
+            
+            <!-- Redes Sociales -->
+            <div style="display: flex; gap: 20px; justify-content: center; align-items: center; margin-bottom: 30px;">
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/satori.hub/" target="_blank" rel="noopener" style="color: #fff; transition: color 0.3s;" onmouseover="this.style.color='#ff0000'" onmouseout="this.style.color='#fff'" aria-label="Instagram">
+                    <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/company/satorihub/" target="_blank" rel="noopener" style="color: #fff; transition: color 0.3s;" onmouseover="this.style.color='#ff0000'" onmouseout="this.style.color='#fff'" aria-label="LinkedIn">
+                    <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <p style="font-size: 0.9rem; color: #777;">
+                © 2025 Satori Hub. Todos los derechos reservados.
+            </p>
         </div>
     </footer>
 
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5493814062555?text=Hola!%20Me%20interesa%20el%20diagnóstico%20gratuito%20de%20Transformación%20Empresarial." 
+       target="_blank"
+       class="whatsapp-float">
+        <svg style="width: 32px; height: 32px;" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
     <script>
-        // Smooth scroll para los enlaces
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const isActive = answer.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.faq-question').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked FAQ if it wasn't active
+            if (!isActive) {
+                answer.classList.add('active');
+                element.classList.add('active');
+                
+                // Track FAQ interaction
+                gtag('event', 'faq_click', {
+                    'event_category': 'engagement',
+                    'event_label': element.textContent.trim()
+                });
+            }
+        }
+        
+        // Track WhatsApp button clicks
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href*="wa.me"]').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    // Determine which button was clicked
+                    let buttonLocation = 'unknown';
+                    if (this.classList.contains('btn-primary')) {
+                        const heroSection = this.closest('.hero');
+                        const ctaSection = this.closest('.cta-section');
+                        const finalSection = this.closest('.section.bg-light');
+                        
+                        if (heroSection) {
+                            buttonLocation = 'hero';
+                        } else if (ctaSection) {
+                            buttonLocation = 'cta_intermedia';
+                        } else if (finalSection) {
+                            buttonLocation = 'cta_final';
+                        }
+                    } else if (this.classList.contains('navbar-cta')) {
+                        buttonLocation = 'navbar';
+                    } else if (this.classList.contains('whatsapp-float')) {
+                        buttonLocation = 'floating_button';
+                    }
+                    
+                    // Track the click
+                    gtag('event', 'click_whatsapp', {
+                        'event_category': 'conversion',
+                        'event_label': buttonLocation,
+                        'value': 1
+                    });
                 });
             });
-        });
-
-        // Manejo del formulario
-        document.getElementById('diagnosticForm').addEventListener('submit', function(e) {
-            e.preventDefault();
             
-            const formData = new FormData(this);
-            const data = Object.fromEntries(formData);
-            
-            // Simular envío (reemplazar con tu endpoint real)
-            console.log('Datos del formulario:', data);
-            
-            // Mostrar mensaje de éxito
-            document.getElementById('successMessage').classList.add('show');
-            this.reset();
-            
-            // Scroll al mensaje
-            document.getElementById('successMessage').scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            });
-
-            // Para conectar con un servicio real como Formspree:
-            // fetch('https://formspree.io/f/TU_ID', {
-            //     method: 'POST',
-            //     body: formData,
-            //     headers: {
-            //         'Accept': 'application/json'
-            //     }
-            // });
-        });
-
-        // Efecto parallax sutil para los círculos de fondo
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const circles = document.querySelectorAll('.circle-element');
-            
-            circles.forEach((circle, index) => {
-                const speed = (index + 1) * 0.1;
-                circle.style.transform = `translateY(${scrolled * speed}px)`;
+            // Track scroll depth
+            let scrollMarks = {25: false, 50: false, 75: false, 100: false};
+            window.addEventListener('scroll', function() {
+                const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+                
+                for (let mark in scrollMarks) {
+                    if (scrollPercent >= mark && !scrollMarks[mark]) {
+                        scrollMarks[mark] = true;
+                        gtag('event', 'scroll', {
+                            'event_category': 'engagement',
+                            'event_label': mark + '%',
+                            'value': parseInt(mark)
+                        });
+                    }
+                }
             });
         });
     </script>
+
 </body>
 </html>
